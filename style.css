@@ -31,15 +31,17 @@ ul, ol { list-style: none; }
 
 /* ---------- BACKGROUND WORLD ---------- */
 .world { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+/* soft blobs drawn with gradients (no blur filter) and moved with transform only, so the GPU just slides them */
 .blob {
-  position: absolute; border-radius: 50%;
-  filter: blur(60px); opacity: .75;
+  position: absolute; border-radius: 50%; opacity: .8;
+  background: radial-gradient(circle closest-side, var(--c), transparent);
   animation: float 22s ease-in-out infinite alternate;
+  will-change: transform;
 }
-.b1 { width: 46vw; height: 46vw; background: var(--violet); top: -12vw; left: -10vw; }
-.b2 { width: 38vw; height: 38vw; background: var(--pink); top: 30vh; right: -12vw; animation-duration: 28s; }
-.b3 { width: 34vw; height: 34vw; background: var(--cyan); bottom: -14vw; left: 20vw; animation-duration: 25s; opacity: .55; }
-.b4 { width: 18vw; height: 18vw; background: var(--lime); top: 15vh; left: 45vw; animation-duration: 18s; opacity: .45; }
+.b1 { --c: var(--violet); width: 64vw; height: 64vw; top: -22vw; left: -20vw; }
+.b2 { --c: var(--pink); width: 56vw; height: 56vw; top: 20vh; right: -22vw; animation-duration: 28s; }
+.b3 { --c: var(--cyan); width: 52vw; height: 52vw; bottom: -24vw; left: 12vw; animation-duration: 25s; opacity: .6; }
+.b4 { --c: var(--lime); width: 30vw; height: 30vw; top: 8vh; left: 38vw; animation-duration: 18s; opacity: .45; }
 @keyframes float {
   0%   { transform: translate(0, 0) scale(1); }
   50%  { transform: translate(6vw, 8vh) scale(1.15); }
@@ -56,16 +58,28 @@ ul, ol { list-style: none; }
   transform: perspective(400px) rotateX(62deg);
   transform-origin: bottom;
   mask-image: linear-gradient(to top, #000 10%, transparent 85%);
-  animation: grid-move 3s linear infinite;
+  overflow: hidden;
 }
-@keyframes grid-move { to { background-position: 0 60px; } }
+/* the grid lines live on a taller inner layer that slides with transform (cheap) instead of repainting */
+.grid-floor::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -60px; bottom: 0;
+  animation: grid-move 3s linear infinite;
+  will-change: transform;
+}
+.grid-floor { background-image: none; }
+.grid-floor::before {
+  background-image:
+    linear-gradient(rgba(56,242,255,.35) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255,79,216,.35) 2px, transparent 2px);
+  background-size: 60px 60px;
+}
+@keyframes grid-move { to { transform: translateY(60px); } }
 
 .cursor-glow {
-  position: absolute; width: 420px; height: 420px; border-radius: 50%;
-  left: var(--mx); top: var(--my); transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(255,210,63,.45), transparent 65%);
-  filter: blur(20px);
-  transition: left .15s ease-out, top .15s ease-out;
+  position: absolute; left: 0; top: 0; width: 420px; height: 420px; border-radius: 50%;
+  transform: translate3d(-999px, -999px, 0);
+  background: radial-gradient(circle closest-side, rgba(255,210,63,.4), transparent);
+  will-change: transform;
 }
 
 /* floating pixel sprites (generated in JS) */
@@ -80,8 +94,7 @@ ul, ol { list-style: none; }
 
 .scanlines {
   position: fixed; inset: 0; z-index: 50; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.12) 0 1px, transparent 1px 3px);
-  mix-blend-mode: multiply;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.1) 0 1px, transparent 1px 3px);
 }
 
 /* ---------- LIQUID GLASS ---------- */
@@ -97,24 +110,30 @@ ul, ol { list-style: none; }
     inset 1px 0 0 rgba(255,255,255,.2),
     inset -1px 0 0 rgba(255,255,255,.08);
   overflow: hidden;
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
 }
-/* refracting layer: blur + displacement of what sits behind */
-.glass::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  border-radius: inherit;
-  backdrop-filter: blur(10px) saturate(180%) brightness(1.08);
-  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.08);
-  filter: url(#liquid);
+/* "Thick" liquid glass for hero pieces: a lens-like rim made of soft inner light, no SVG filter (those run on the CPU every frame) */
+.liquid {
+  backdrop-filter: blur(14px) saturate(190%) brightness(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.1);
+  box-shadow:
+    0 14px 50px rgba(10, 0, 40, .5),
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 0 0 1px rgba(255,255,255,.18),
+    inset 6px 8px 18px -6px rgba(255,255,255,.45),
+    inset -8px -10px 22px -8px rgba(56,242,255,.35),
+    inset 0 -18px 30px -18px rgba(255,79,216,.45);
 }
+/* Glass sitting inside another glass panel doesn't need its own blur: same look, no extra cost */
+.glass .glass { backdrop-filter: none; -webkit-backdrop-filter: none; }
 /* specular highlight that follows the pointer */
 .glass::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   border-radius: inherit;
   background:
-    radial-gradient(120% 60% at var(--hx, 30%) var(--hy, 0%), rgba(255,255,255,.35), transparent 45%),
+    radial-gradient(120% 60% at var(--hx, 30%) var(--hy, 0%), rgba(255,255,255,.28), transparent 45%),
     linear-gradient(180deg, rgba(255,255,255,.08), transparent 40%);
-  mix-blend-mode: screen;
-  transition: background-position .2s;
 }
 
 /* ---------- HUD ---------- */

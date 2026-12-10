@@ -1,17 +1,25 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
-/* Cursor glow + specular highlight that follows the pointer on glass */
+/* Cursor glow + specular highlight on glass: at most one update per frame, touching only the elements involved */
+const glow = document.querySelector('.cursor-glow');
+let lastEvt = null, queued = false;
 addEventListener('pointermove', (e) => {
-  root.style.setProperty('--mx', e.clientX + 'px');
-  root.style.setProperty('--my', e.clientY + 'px');
-  const g = e.target.closest && e.target.closest('.glass');
-  if (g) {
-    const r = g.getBoundingClientRect();
-    g.style.setProperty('--hx', ((e.clientX - r.left) / r.width) * 100 + '%');
-    g.style.setProperty('--hy', ((e.clientY - r.top) / r.height) * 100 + '%');
-  }
-});
+  lastEvt = e;
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    const ev = lastEvt;
+    glow.style.transform = `translate3d(${ev.clientX - 210}px, ${ev.clientY - 210}px, 0)`;
+    const g = ev.target.closest && ev.target.closest('.glass');
+    if (g) {
+      const r = g.getBoundingClientRect();
+      g.style.setProperty('--hx', ((ev.clientX - r.left) / r.width) * 100 + '%');
+      g.style.setProperty('--hy', ((ev.clientY - r.top) / r.height) * 100 + '%');
+    }
+  });
+}, { passive: true });
 
 /* 3D tilt on cards */
 if (!reduceMotion) {
@@ -29,7 +37,7 @@ if (!reduceMotion) {
 /* Pixel sprites drifting up */
 const sprites = document.querySelector('.sprites');
 const colors = ['#38f2ff', '#ff4fd8', '#b6ff3b', '#ffd23f', '#ffffff'];
-for (let i = 0; i < 26 && !reduceMotion; i++) {
+for (let i = 0; i < 16 && !reduceMotion; i++) {
   const s = document.createElement('i');
   s.className = 'sprite';
   const c = colors[i % colors.length];

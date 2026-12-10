@@ -12,15 +12,6 @@
 </head>
 <body>
 
-<!-- SVG filter that bends whatever sits behind the glass (Chromium browsers; others get plain frosted glass) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="liquid" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
-    <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
-    <feDisplacementMap in="SourceGraphic" in2="soft" scale="60" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-
 <!-- Background world -->
 <div class="world" aria-hidden="true">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
@@ -55,7 +46,7 @@
       <a href="#quests" class="btn glass btn-primary">▶ PRESS START</a>
       <a href="assets/cv.pdf" class="btn glass" download>⬇ Download CV</a>
     </div>
-    <div class="hero-card glass tilt">
+    <div class="hero-card glass liquid tilt">
       <div class="char-head">
         <div class="avatar" aria-hidden="true"><span>ML</span></div>
         <div>
@@ -192,7 +183,7 @@
 
   <!-- CONTACT -->
   <section id="contact" class="section contact">
-    <div class="glass contact-card tilt">
+    <div class="glass liquid contact-card tilt">
       <p class="px-label blink-soft">CONTINUE?</p>
       <h2>Let's build something together</h2>
       <p>Open to junior UX/UI and web design roles and freelance projects.</p>
