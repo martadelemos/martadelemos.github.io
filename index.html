@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marta Lemos — UX/UI Designer</title>
+<meta name="description" content="Marta Lemos — UX/UI and Web Designer based in Lisbon, Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SVG filter that bends whatever sits behind the glass (Chromium browsers; others get plain frosted glass) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- Background world -->
+<div class="world" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="grid-floor"></div>
+  <div class="cursor-glow"></div>
+  <div class="sprites"></div>
+</div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- HUD / nav -->
+<header class="hud glass">
+  <a href="#start" class="hud-logo" aria-label="Home"><span class="px-heart" aria-hidden="true"></span>ML</a>
+  <nav>
+    <a href="#stats">Stats</a>
+    <a href="#quests">Quests</a>
+    <a href="#log">Log</a>
+    <a href="#trophies">Trophies</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hud-score" aria-hidden="true">SCORE <span id="score">000000</span></div>
+</header>
+
+<main>
+
+  <!-- START SCREEN -->
+  <section id="start" class="hero">
+    <p class="px-label blink-soft">★ PLAYER 1 READY ★</p>
+    <h1 class="hero-name"><span>MARTA</span><span>LEMOS</span></h1>
+    <p class="hero-class">Class: <strong id="typer">UX/UI Designer</strong><span class="caret" aria-hidden="true"></span></p>
+    <p class="hero-sub">Designing interfaces people enjoy using · Lisbon, Portugal</p>
+    <div class="hero-actions">
+      <a href="#quests" class="btn glass btn-primary">▶ PRESS START</a>
+      <a href="assets/cv.pdf" class="btn glass" download>⬇ Download CV</a>
+    </div>
+    <div class="hero-card glass tilt">
+      <div class="char-head">
+        <div class="avatar" aria-hidden="true"><span>ML</span></div>
+        <div>
+          <p class="px-label">JUNIOR · LISBOA</p>
+          <p class="char-title">UX/UI &amp; Web Designer</p>
+        </div>
+      </div>
+      <div class="bar"><span class="bar-label">HP</span><div class="bar-track"><i style="--v:100%" class="hp"></i></div></div>
+      <div class="bar"><span class="bar-label">MP</span><div class="bar-track"><i style="--v:85%" class="mp"></i></div></div>
+      <div class="bar"><span class="bar-label">XP</span><div class="bar-track"><i style="--v:62%" class="xp"></i></div></div>
+      <p class="tiny">Next level: Post-grad in Web UX/UI Design @ IADE</p>
+    </div>
+    <a href="#stats" class="scroll-hint" aria-label="Scroll down">▼</a>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" class="section">
+    <h2 class="section-title"><span class="px-label">01</span> Character Stats</h2>
+    <div class="stats-grid">
+      <article class="glass card">
+        <h3>About</h3>
+        <p>UX/UI and Web Designer with a degree in Marketing &amp; Advertising, finishing a post-grad in Web UX/UI Design at IADE. I design and prototype web and app interfaces in Figma, use AI-assisted design with Claude and the Figma MCP integration, and care a lot about accessibility and user-centred design.</p>
+        <p class="tiny">Languages: 🇵🇹 Native · 🇬🇧 Full professional · 🇪🇸 Limited professional</p>
+      </article>
+      <article class="glass card">
+        <h3>Skill Tree</h3>
+        <ul class="skills">
+          <li><span>UX/UI Design</span><div class="bar-track"><i style="--v:90%"></i></div></li>
+          <li><span>Prototyping</span><div class="bar-track"><i style="--v:88%"></i></div></li>
+          <li><span>Accessibility</span><div class="bar-track"><i style="--v:80%"></i></div></li>
+          <li><span>AI-assisted design</span><div class="bar-track"><i style="--v:82%"></i></div></li>
+          <li><span>Branding &amp; Copy</span><div class="bar-track"><i style="--v:78%"></i></div></li>
+          <li><span>HTML / CSS</span><div class="bar-track"><i style="--v:65%"></i></div></li>
+        </ul>
+      </article>
+      <article class="glass card inventory-card">
+        <h3>Inventory</h3>
+        <div class="inventory">
+          <div class="slot glass" title="Figma"><b>Fg</b><small>Figma</small></div>
+          <div class="slot glass" title="Claude + Figma MCP"><b>✳</b><small>Claude</small></div>
+          <div class="slot glass" title="Photoshop"><b>Ps</b><small>Photoshop</small></div>
+          <div class="slot glass" title="Illustrator"><b>Ai</b><small>Illustrator</small></div>
+          <div class="slot glass" title="Adobe Firefly"><b>Ff</b><small>Firefly</small></div>
+          <div class="slot glass" title="HTML & CSS"><b>&lt;/&gt;</b><small>HTML/CSS</small></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- QUESTS / PROJECTS -->
+  <section id="quests" class="section">
+    <h2 class="section-title"><span class="px-label">02</span> Quests Completed</h2>
+    <div class="quests">
+      <a class="quest glass tilt" href="#" data-color="cyan">
+        <div class="quest-art a1" aria-hidden="true"><span>APP</span></div>
+        <div class="quest-body">
+          <p class="px-label">MAIN QUEST · 2025</p>
+          <h3>Jupiter Offer App</h3>
+          <p>Designed and prototyped every screen of the app in Figma, keeping usability, accessibility and visual consistency across system modules.</p>
+          <ul class="tags"><li>UX/UI</li><li>Figma</li><li>Prototyping</li></ul>
+          <span class="quest-cta">VIEW CASE STUDY ▶</span>
+        </div>
+      </a>
+      <a class="quest glass tilt" href="#" data-color="red">
+        <div class="quest-art a2" aria-hidden="true"><span>WEB</span></div>
+        <div class="quest-body">
+          <p class="px-label">MAIN QUEST · 2026</p>
+          <h3>SL Benfica — Web &amp; Newsletters</h3>
+          <p>Web interfaces and customer journeys in Figma, plus accessible HTML/CSS newsletters, with AI-assisted workflows via Claude + Figma MCP.</p>
+          <ul class="tags"><li>Web Design</li><li>HTML/CSS</li><li>A11y</li></ul>
+          <span class="quest-cta">VIEW CASE STUDY ▶</span>
+        </div>
+      </a>
+      <a class="quest glass tilt" href="#" data-color="lime">
+        <div class="quest-art a3" aria-hidden="true"><span>20/20</span></div>
+        <div class="quest-body">
+          <p class="px-label">SIDE QUEST · 2024</p>
+          <h3>ADEGAMÃE Sustainability Campaign</h3>
+          <p>A 360° sustainability campaign. Top grade (20/20) and recognised by the company as the best project.</p>
+          <ul class="tags"><li>Campaign</li><li>Branding</li><li>Strategy</li></ul>
+          <span class="quest-cta">VIEW CASE STUDY ▶</span>
+        </div>
+      </a>
+      <a class="quest glass tilt" href="#" data-color="pink">
+        <div class="quest-art a4" aria-hidden="true"><span>1ST</span></div>
+        <div class="quest-body">
+          <p class="px-label">BOSS FIGHT · 2023</p>
+          <h3>LOVE IN.10.TIONPS Bootcamp</h3>
+          <p>1st place. Design and Marketing students teamed up on a communication strategy promoting NPS at IADE, using Challenge-Based Learning.</p>
+          <ul class="tags"><li>Communication</li><li>Teamwork</li></ul>
+          <span class="quest-cta">VIEW CASE STUDY ▶</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- QUEST LOG / EXPERIENCE -->
+  <section id="log" class="section">
+    <h2 class="section-title"><span class="px-label">03</span> Quest Log</h2>
+    <ol class="timeline">
+      <li class="glass card">
+        <p class="px-label">SEP 2026 — JAN 2027</p>
+        <h3>Junior Web Designer (Intern) · SL Benfica</h3>
+        <p>UX/UI for web experiences in Figma, designing the customer journey. AI-assisted design workflows with Claude + Figma MCP. Accessible newsletters in HTML &amp; CSS.</p>
+      </li>
+      <li class="glass card">
+        <p class="px-label">OCT 2025 — JAN 2026</p>
+        <h3>Junior UX/UI Designer (Intern) · Jupiter Offer</h3>
+        <p>All app screens designed and prototyped in Figma. User-centred design with branding and marketing insight. Supported marketing strategy and product pitches.</p>
+      </li>
+      <li class="glass card">
+        <p class="px-label">2026 — 2027 · IN PROGRESS</p>
+        <h3>Post-grad, Web UX/UI Design · IADE</h3>
+        <p>Creative University, Lisbon.</p>
+      </li>
+      <li class="glass card">
+        <p class="px-label">2022 — 2025 · CLEARED</p>
+        <h3>BA, Marketing &amp; Advertising · IADE</h3>
+        <p>Creative University, Lisbon.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- TROPHIES -->
+  <section id="trophies" class="section">
+    <h2 class="section-title"><span class="px-label">04</span> Achievements Unlocked</h2>
+    <div class="trophies">
+      <div class="trophy glass"><span class="t-icon gold">★</span><div><h3>Perfect Score</h3><p>20/20 on the ADEGAMÃE campaign</p></div></div>
+      <div class="trophy glass"><span class="t-icon gold">1</span><div><h3>First Place</h3><p>LOVE IN.10.TIONPS Bootcamp, IADE</p></div></div>
+      <div class="trophy glass"><span class="t-icon silver">✎</span><div><h3>Wordsmith</h3><p>Poetry contest, Health Education Project</p></div></div>
+      <div class="trophy glass"><span class="t-icon bronze">✦</span><div><h3>Voice for Change</h3><p>Presented to Amnesty International Portugal's Education Board</p></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <div class="glass contact-card tilt">
+      <p class="px-label blink-soft">CONTINUE?</p>
+      <h2>Let's build something together</h2>
+      <p>Open to junior UX/UI and web design roles and freelance projects.</p>
+      <div class="hero-actions">
+        <a class="btn glass btn-primary" href="mailto:martacdelemos@gmail.com">✉ Send a message</a>
+        <a class="btn glass" href="https://linkedin.com/in/marta-de-lemos" target="_blank" rel="noopener">in LinkedIn</a>
+      </div>
+      <p class="countdown px-label" aria-hidden="true">INSERT COIN <span id="count">9</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="px-label">© 2026 MARTA LEMOS · GAME OVER? NEVER.</p>
+  <p class="tiny">Psst… try ↑ ↑ ↓ ↓ ← → ← → B A</p>
+</footer>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
