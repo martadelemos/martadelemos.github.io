@@ -1,87 +1,128 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
+const PT = root.lang === "pt";
+const TXT = PT
+  ? { lives: "★ 30 VIDAS DESBLOQUEADAS ★", soon: "ESTUDO DE CASO EM BREVE…" }
+  : { lives: "★ 30 LIVES UNLOCKED ★", soon: "CASE STUDY LOADING… SOON" };
 
-/* Cursor glow + specular highlight on glass: at most one update per frame, touching only the elements involved */
-const glow = document.querySelector('.cursor-glow');
-let lastEvt = null, queued = false;
-addEventListener('pointermove', (e) => {
-  lastEvt = e;
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(() => {
-    queued = false;
-    const ev = lastEvt;
-    glow.style.transform = `translate3d(${ev.clientX - 210}px, ${ev.clientY - 210}px, 0)`;
-    const g = ev.target.closest && ev.target.closest('.glass');
-    if (g) {
-      const r = g.getBoundingClientRect();
-      g.style.setProperty('--hx', ((ev.clientX - r.left) / r.width) * 100 + '%');
-      g.style.setProperty('--hy', ((ev.clientY - r.top) / r.height) * 100 + '%');
-    }
+/* ---------- Colour modes: Earth (browns) / Mono (black & white) / Vice (sunset) ---------- */
+const THEMES = [
+  { id: "earth", name: PT ? "Terra" : "Earth", toast: PT ? "MODO: TERRA" : "MODE: EARTH BROWN" },
+  { id: "mono", name: "Mono", toast: PT ? "MODO: MONO" : "MODE: MONO" },
+  { id: "vice", name: "Vice", toast: PT ? "MODO: VICE SUNSET" : "MODE: VICE SUNSET" },
+];
+const themeName = document.querySelector('.theme-name');
+function currentTheme() { return root.dataset.theme || 'earth'; }
+function setTheme(id) {
+  const t = THEMES.find((x) => x.id === id) || THEMES[0];
+  if (t.id === 'earth') delete root.dataset.theme; else root.dataset.theme = t.id;
+  themeName.textContent = t.name;
+  try { localStorage.setItem('theme', t.id); } catch (e) {}
+}
+function toggleTheme() {
+  const i = THEMES.findIndex((x) => x.id === currentTheme());
+  const next = THEMES[(i + 1) % THEMES.length];
+  setTheme(next.id);
+  showToast(next.toast);
+}
+setTheme(currentTheme());
+document.querySelector('.theme-toggle').addEventListener('click', toggleTheme);
+
+/* ---------- Handheld: title screen -> stage menu ---------- */
+const screen = document.getElementById('screen');
+const titleState = screen.querySelector('.state-title');
+const menuState = screen.querySelector('.state-menu');
+const items = [...menuState.querySelectorAll('.menu a')];
+let mode = 'title';
+let sel = 0;
+let heroVisible = true;
+
+const cheatState = screen.querySelector('.state-cheat');
+function showState(name) {
+  mode = name;
+  titleState.classList.toggle('is-active', name === 'title');
+  menuState.classList.toggle('is-active', name === 'menu');
+  cheatState.classList.toggle('is-active', name === 'cheat');
+}
+function showMenu() {
+  showState('menu');
+  select(sel);
+}
+function showTitle() {
+  clearInterval(fillHearts.t);
+  showState('title');
+}
+function select(i) {
+  sel = (i + items.length) % items.length;
+  items.forEach((a, n) => a.classList.toggle('is-selected', n === sel));
+}
+function go() {
+  addScore(100);
+  document.querySelector(items[sel].getAttribute('href')).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+function press(key) {
+  if (key === 'select') return toggleTheme();
+  if (mode === 'cheat') {
+    if (key === 'b' || key === 'a' || key === 'start') showTitle();
+    return;
+  }
+  if (mode === 'title') {
+    if (key === 'start' || key === 'a') showMenu();
+    return;
+  }
+  if (key === 'up' || key === 'left') select(sel - 1);
+  else if (key === 'down' || key === 'right') select(sel + 1);
+  else if (key === 'a' || key === 'start') go();
+  else if (key === 'b') showTitle();
+}
+
+screen.addEventListener('click', (e) => {
+  if (mode === 'title') { e.preventDefault(); showMenu(); }
+  else if (mode === 'cheat') showTitle();
+});
+items.forEach((a, n) => {
+  a.addEventListener('mouseenter', () => select(n));
+  a.addEventListener('click', () => addScore(100));
+});
+
+// on-device buttons
+document.querySelectorAll('[data-key]').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (feedCode(b.dataset.key)) return;
+    press(b.dataset.key);
   });
-}, { passive: true });
+});
 
-/* 3D tilt on cards */
-if (!reduceMotion) {
-  document.querySelectorAll('.tilt').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-  });
-}
+// keyboard: only drives the handheld while it is on screen
+const keyMap = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'start', z: 'a', x: 'b', Backspace: 'b', Escape: 'b' };
+const codeKeys = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', a: 'a', A: 'a', z: 'a', b: 'b', B: 'b', x: 'b' };
+new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }, { threshold: 0.5 }).observe(screen);
+addEventListener('keydown', (e) => {
+  if (codeKeys[e.key] && !(e.target.closest && e.target.closest('input, textarea')) && feedCode(codeKeys[e.key])) { e.preventDefault(); return; }
+  const k = keyMap[e.key];
+  if (!k || !heroVisible) return;
+  if (k === 'start' && document.activeElement && document.activeElement.closest('.nav, footer, .section')) return;
+  if (mode !== 'title' || k === 'start') {
+    e.preventDefault();
+    const btn = document.querySelector(`[data-key="${k}"]`);
+    if (btn) { btn.classList.add('pressed'); setTimeout(() => btn.classList.remove('pressed'), 120); }
+    press(k);
+  }
+});
 
-/* Pixel sprites drifting up */
-const sprites = document.querySelector('.sprites');
-const colors = ['#38f2ff', '#ff4fd8', '#b6ff3b', '#ffd23f', '#ffffff'];
-for (let i = 0; i < 16 && !reduceMotion; i++) {
-  const s = document.createElement('i');
-  s.className = 'sprite';
-  const c = colors[i % colors.length];
-  const size = 3 + Math.floor(Math.random() * 3);
-  s.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;background:${c};
-    box-shadow:${size}px 0 ${c},-${size}px 0 ${c},0 ${size}px ${c},0 -${size}px ${c};
-    animation-duration:${14 + Math.random() * 20}s;animation-delay:-${Math.random() * 30}s;opacity:${0.4 + Math.random() * 0.5}`;
-  sprites.appendChild(s);
-}
-
-/* Typewriter cycling classes */
-const typer = document.getElementById('typer');
-const roles = ['UX/UI Designer', 'Web Designer', 'Prototyper', 'Accessibility Advocate', 'AI-assisted Designer'];
-if (!reduceMotion) {
-  let ri = 0, ci = roles[0].length, deleting = true;
-  const tick = () => {
-    const word = roles[ri];
-    typer.textContent = word.slice(0, ci);
-    if (deleting) {
-      ci--;
-      if (ci < 0) { deleting = false; ri = (ri + 1) % roles.length; ci = 0; }
-    } else {
-      ci++;
-      if (ci > roles[ri].length) { deleting = true; setTimeout(tick, 1600); return; }
-    }
-    setTimeout(tick, deleting ? 45 : 90);
-  };
-  setTimeout(tick, 2200);
-}
-
-/* Reveal on scroll + fill bars */
-document.querySelectorAll('.section .card, .quest, .trophy, .contact-card').forEach((el) => el.classList.add('reveal'));
+/* ---------- Reveal on scroll + skill meters ---------- */
+document.querySelectorAll('.panel').forEach((el) => el.classList.add('reveal'));
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
-    if (en.isIntersecting) {
-      en.target.classList.add('in-view');
-      if (en.target.classList.contains('quest') || en.target.classList.contains('trophy')) addScore(250);
-      io.unobserve(en.target);
-    }
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in-view');
+    addScore(250);
+    io.unobserve(en.target);
   });
-}, { threshold: 0.2 });
-document.querySelectorAll('.reveal, .hero-card').forEach((el) => io.observe(el));
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-/* Score counter in the HUD */
+/* ---------- Score ---------- */
 let score = 0;
 const scoreEl = document.getElementById('score');
 function addScore(n) {
@@ -94,8 +135,8 @@ function addScore(n) {
   step();
 }
 
-/* Active nav link */
-const links = [...document.querySelectorAll('.hud nav a')];
+/* ---------- Active nav link ---------- */
+const links = [...document.querySelectorAll('.nav nav a')];
 const navIO = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (en.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
@@ -103,35 +144,64 @@ const navIO = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main section[id]').forEach((s) => navIO.observe(s));
 
-/* "Continue?" countdown */
+/* ---------- "Continue?" countdown ---------- */
 const countEl = document.getElementById('count');
 let n = 9;
 setInterval(() => { n = n === 0 ? 9 : n - 1; countEl.textContent = n; }, 1000);
 
-/* Toast */
+/* ---------- Toast ---------- */
 const toast = document.getElementById('toast');
 function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
   clearTimeout(showToast.t);
-  showToast.t = setTimeout(() => toast.classList.remove('show'), 3200);
+  showToast.t = setTimeout(() => toast.classList.remove('show'), 2400);
 }
 
-/* Konami code easter egg */
-const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+/* ---------- Konami code: keyboard or the console's own buttons ---------- */
+const code = ['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'b', 'a'];
 let pos = 0;
-addEventListener('keydown', (e) => {
-  pos = e.key === code[pos] ? pos + 1 : (e.key === code[0] ? 1 : 0);
-  if (pos === code.length) {
-    pos = 0;
-    document.body.classList.toggle('cheat');
-    addScore(9999);
-    showToast(document.body.classList.contains('cheat') ? '★ CHEAT MODE ON · +9999 ★' : 'CHEAT MODE OFF');
-  }
-});
+function feedCode(k) {
+  if (k === code[pos]) pos++;
+  else pos = k === 'up' ? (pos === 2 ? 2 : 1) : 0; // "up up up…" keeps the start of the code
+  if (pos < code.length) return false;
+  pos = 0;
+  cheat();
+  return true;
+}
 
-/* Placeholder project links */
+const hearts = cheatState.querySelector('.hearts');
+const livesEl = cheatState.querySelector('.lives-n');
+for (let i = 0; i < 30; i++) hearts.appendChild(document.createElement('i'));
+function fillHearts() {
+  const cells = [...hearts.children];
+  clearInterval(fillHearts.t);
+  cells.forEach((c) => c.classList.remove('on'));
+  livesEl.textContent = '00';
+  if (reduceMotion) {
+    cells.forEach((c) => c.classList.add('on'));
+    livesEl.textContent = '30';
+    return;
+  }
+  let i = 0;
+  fillHearts.t = setInterval(() => {
+    cells[i].classList.add('on');
+    livesEl.textContent = String(++i).padStart(2, '0');
+    if (i === cells.length) clearInterval(fillHearts.t);
+  }, 70);
+}
+
+function cheat() {
+  if (!heroVisible) screen.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  showState('cheat');
+  screen.classList.remove('flash'); void screen.offsetWidth; screen.classList.add('flash');
+  setTimeout(fillHearts, reduceMotion ? 0 : 750);
+  addScore(9999);
+  showToast(TXT.lives);
+}
+
+/* ---------- Placeholder project links ---------- */
 document.querySelectorAll('.quest[href="#"]').forEach((q) => q.addEventListener('click', (e) => {
   e.preventDefault();
-  showToast('Case study coming soon · LOADING…');
+  showToast(TXT.soon);
 }));

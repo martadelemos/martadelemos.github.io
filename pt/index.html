@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marta Lemos — Designer UX/UI</title>
+<meta name="description" content="Marta Lemos — Designer UX/UI e Web em Lisboa, Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://martadelemos.github.io/">
+<link rel="alternate" hreflang="pt" href="https://martadelemos.github.io/pt/">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='mono'||t==='vice')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#start" class="wordmark">MARTA LEMOS</a>
+  <nav>
+    <a href="#stats">Perfil</a>
+    <a href="#quests">Projetos</a>
+    <a href="#log">Percurso</a>
+    <a href="#trophies">Conquistas</a>
+    <a href="#contact">Contacto</a>
+  </nav>
+  <div class="nav-right">
+    <button class="theme-toggle" type="button" aria-label="Mudar o modo de cor"><span class="swatch" aria-hidden="true"></span><span class="theme-name">Terra</span></button>
+    <a class="lang" href="../" hreflang="en" lang="en" aria-label="View in English">EN</a>
+    <span class="score" aria-hidden="true">PONTOS <b id="score">000000</b></span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ CONSOLA ============ -->
+  <section id="start" class="hero">
+    <p class="brandmark">MARTA LEMOS</p>
+
+    <div class="device">
+      <div class="bezel">
+        <p class="power"><span class="led" aria-hidden="true"></span>POWER</p>
+        <div class="screen" id="screen" tabindex="0" aria-label="Ecrã de jogo. Prime Enter para começar.">
+          <!-- ecrã inicial -->
+          <div class="state state-title is-active">
+            <h1 class="title-name">MARTA<br>LEMOS</h1>
+            <p class="title-sub">DESIGNER UX/UI</p>
+            <p class="press blink">PRIME START</p>
+          </div>
+          <!-- menu -->
+          <div class="state state-menu">
+            <p class="bar">ESCOLHE A FASE</p>
+            <ul class="menu" role="menu">
+              <li><a role="menuitem" href="#stats">PERFIL</a></li>
+              <li><a role="menuitem" href="#quests">PROJETOS</a></li>
+              <li><a role="menuitem" href="#log">PERCURSO</a></li>
+              <li><a role="menuitem" href="#trophies">CONQUISTAS</a></li>
+              <li><a role="menuitem" href="#contact">CONTACTO</a></li>
+            </ul>
+            <p class="hint">▲▼ MOVER · A ESCOLHER · B VOLTAR</p>
+          </div>
+          <!-- segredo: código Konami -->
+          <div class="state state-cheat" aria-live="polite">
+            <p class="cheat-title">CHEAT<br>ATIVADO</p>
+            <div class="hearts" aria-hidden="true"></div>
+            <p class="lives">VIDAS ×<span class="lives-n">00</span></p>
+            <p class="cheat-hint blink">B PARA VOLTAR</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="dpad" aria-label="Direcional">
+          <button class="d up" data-key="up" aria-label="Cima"></button>
+          <button class="d down" data-key="down" aria-label="Baixo"></button>
+          <button class="d left" data-key="left" aria-label="Esquerda"></button>
+          <button class="d right" data-key="right" aria-label="Direita"></button>
+          <span class="d-center" aria-hidden="true"></span>
+        </div>
+        <div class="ab">
+          <div class="btn-wrap b-wrap"><button class="round" data-key="b" aria-label="B, voltar"></button><span>B</span></div>
+          <div class="btn-wrap a-wrap"><button class="round" data-key="a" aria-label="A, escolher"></button><span>A</span></div>
+        </div>
+      </div>
+
+      <div class="pills">
+        <div class="pill-wrap"><button class="pill" data-key="select" aria-label="Select: mudar o modo de cor"></button><span>SELECT</span></div>
+        <div class="pill-wrap"><button class="pill" data-key="start" aria-label="Start"></button><span>START</span></div>
+      </div>
+      <div class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <a href="#stats" class="scroll-hint">FAZ SCROLL ▼</a>
+  </section>
+
+  <!-- ============ PERFIL ============ -->
+  <section id="stats" class="section">
+    <div class="panel">
+      <h2 class="bar">FICHA DA PERSONAGEM</h2>
+      <div class="panel-body stats">
+        <div class="box">
+          <h3 class="label">PERFIL DA JOGADORA</h3>
+          <p class="pixel-text">Designer UX/UI e Web, licenciada em Marketing e Publicidade, a terminar a pós-graduação em Web UX/UI Design no IADE.</p>
+          <p class="pixel-text">Desenho e prototipo interfaces web e de apps no Figma, trabalho com design assistido por IA (Claude + Figma MCP) e dou muita importância à acessibilidade e ao design centrado no utilizador.</p>
+          <dl class="kv">
+            <div><dt>CLASSE</dt><dd>DESIGNER UX/UI</dd></div>
+            <div><dt>BASE</dt><dd>LISBOA, PT</dd></div>
+            <div><dt>IDIOMA</dt><dd>PT · EN · ES</dd></div>
+          </dl>
+        </div>
+        <div class="box">
+          <h3 class="label">HABILIDADES</h3>
+          <ul class="skills">
+            <li><span>DESIGN UX/UI</span><i class="meter" style="--v:9"></i></li>
+            <li><span>PROTOTIPAGEM</span><i class="meter" style="--v:9"></i></li>
+            <li><span>ACESSIBILIDADE</span><i class="meter" style="--v:8"></i></li>
+            <li><span>DESIGN COM IA</span><i class="meter" style="--v:8"></i></li>
+            <li><span>BRANDING E COPY</span><i class="meter" style="--v:8"></i></li>
+            <li><span>HTML / CSS</span><i class="meter" style="--v:6"></i></li>
+          </ul>
+        </div>
+        <div class="box inventory-box">
+          <h3 class="label">INVENTÁRIO</h3>
+          <ul class="inventory">
+            <li><b>Fg</b><span>FIGMA</span></li>
+            <li><b>✳</b><span>CLAUDE</span></li>
+            <li><b>Ps</b><span>PHOTOSHOP</span></li>
+            <li><b>Ai</b><span>ILLUSTRATOR</span></li>
+            <li><b>Ff</b><span>FIREFLY</span></li>
+            <li><b>&lt;/&gt;</b><span>HTML/CSS</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJETOS ============ -->
+  <section id="quests" class="section">
+    <div class="panel">
+      <h2 class="bar">ESCOLHE A MISSÃO</h2>
+      <div class="panel-body">
+        <ul class="quests">
+          <li><a class="quest" href="#">
+            <span class="art dither-1" aria-hidden="true"><b>APP+WEB</b></span>
+            <span class="quest-info">
+              <span class="quest-meta">MISSÃO PRINCIPAL · 2025</span>
+              <span class="quest-name">JUPITER OFFER — APP E WEB</span>
+              <span class="quest-desc">Desenhei e prototipei os ecrãs da app e da web no Figma, mantendo a usabilidade, a acessibilidade e a consistência visual entre módulos.</span>
+              <span class="tags">UX/UI · FIGMA · PROTOTIPAGEM</span>
+            </span>
+          </a></li>
+          <li><a class="quest" href="#">
+            <span class="art dither-2" aria-hidden="true"><b>WEB</b></span>
+            <span class="quest-info">
+              <span class="quest-meta">MISSÃO PRINCIPAL · 2026</span>
+              <span class="quest-name">SL BENFICA — WEB E NEWSLETTERS</span>
+              <span class="quest-desc">Interfaces web e jornadas do cliente no Figma, incluindo o redesign da landing page do Congresso de Saúde e Performance, e newsletters das Modalidades acessíveis em HTML/CSS.</span>
+              <span class="tags">WEB DESIGN · HTML/CSS · ACESSIBILIDADE</span>
+            </span>
+          </a></li>
+          <li><a class="quest" href="#">
+            <span class="art dither-3" aria-hidden="true"><b>20/20</b></span>
+            <span class="quest-info">
+              <span class="quest-meta">MISSÃO SECUNDÁRIA · 2024</span>
+              <span class="quest-name">CAMPANHA ADEGAMÃE</span>
+              <span class="quest-desc">Uma campanha de sustentabilidade 360°. Nota máxima (20/20), reconhecida pela empresa como o melhor projeto.</span>
+              <span class="tags">CAMPANHA · BRANDING · ESTRATÉGIA</span>
+            </span>
+          </a></li>
+          <li><a class="quest" href="#">
+            <span class="art dither-4" aria-hidden="true"><b>1.º</b></span>
+            <span class="quest-info">
+              <span class="quest-meta">BOSS FINAL · 2023</span>
+              <span class="quest-name">BOOTCAMP LOVE IN.10.TIONPS</span>
+              <span class="quest-desc">1.º lugar. Estudantes de Design e de Marketing criaram uma estratégia de comunicação para promover o NPS no IADE.</span>
+              <span class="tags">COMUNICAÇÃO · TRABALHO EM EQUIPA</span>
+            </span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERCURSO ============ -->
+  <section id="log" class="section">
+    <div class="panel">
+      <h2 class="bar">DIÁRIO DE MISSÕES</h2>
+      <div class="panel-body">
+        <ol class="log">
+          <li>
+            <span class="slot">JOGO 1</span>
+            <div>
+              <p class="log-date">SET 2026 — JAN 2027</p>
+              <h3>Web Designer Júnior (Estágio) · SL Benfica</h3>
+              <p class="pixel-text">UX/UI para experiências web no Figma, a desenhar a jornada do cliente. Redesign da landing page do Congresso de Saúde e Performance. Newsletters das Modalidades acessíveis em HTML e CSS.</p>
+            </div>
+          </li>
+          <li>
+            <span class="slot">JOGO 2</span>
+            <div>
+              <p class="log-date">OUT 2025 — JAN 2026</p>
+              <h3>Designer UX/UI Júnior (Estágio) · Jupiter Offer</h3>
+              <p class="pixel-text">Ecrãs da app e da web desenhados e prototipados no Figma. Design centrado no utilizador, com visão de branding e marketing. Apoio à estratégia de marketing e a pitches de produto.</p>
+            </div>
+          </li>
+          <li>
+            <span class="slot">JOGO 3</span>
+            <div>
+              <p class="log-date">2026 — 2027 · EM CURSO</p>
+              <h3>Pós-graduação, Web UX/UI Design · IADE</h3>
+              <p class="pixel-text">Universidade Criativa, Lisboa.</p>
+            </div>
+          </li>
+          <li>
+            <span class="slot">JOGO 4</span>
+            <div>
+              <p class="log-date">2022 — 2025 · CONCLUÍDO</p>
+              <h3>Licenciatura, Marketing e Publicidade · IADE</h3>
+              <p class="pixel-text">Universidade Criativa, Lisboa.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONQUISTAS ============ -->
+  <section id="trophies" class="section">
+    <div class="panel">
+      <h2 class="bar">CONQUISTAS</h2>
+      <div class="panel-body">
+        <ul class="trophies">
+          <li><span class="badge" aria-hidden="true">★</span><div><h3>PONTUAÇÃO PERFEITA</h3><p class="pixel-text">20/20 na campanha ADEGAMÃE</p></div></li>
+          <li><span class="badge" aria-hidden="true">1</span><div><h3>PRIMEIRO LUGAR</h3><p class="pixel-text">Bootcamp LOVE IN.10.TIONPS, IADE</p></div></li>
+          <li><span class="badge" aria-hidden="true">✎</span><div><h3>MESTRE DAS PALAVRAS</h3><p class="pixel-text">Concurso de poesia, Projeto de Educação para a Saúde</p></div></li>
+          <li><span class="badge" aria-hidden="true">✦</span><div><h3>VOZ PELA MUDANÇA</h3><p class="pixel-text">Apresentação à Direção de Educação da Amnistia Internacional Portugal</p></div></li>
+        </ul>
+      </div>
+      <p class="bar bar-bottom">4/4 CONQUISTAS DESBLOQUEADAS</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section id="contact" class="section">
+    <div class="panel contact">
+      <h2 class="bar">CONTINUAR?</h2>
+      <div class="panel-body">
+        <p class="big-pixel">VAMOS CRIAR ALGO JUNTOS</p>
+        <p class="pixel-text center">Disponível para funções júnior de UX/UI e web design e para projetos freelance.</p>
+        <ul class="menu menu-static">
+          <li><a href="mailto:martacdelemos@gmail.com">ENVIAR MENSAGEM</a></li>
+          <li><a href="https://linkedin.com/in/marta-de-lemos" target="_blank" rel="noopener">LINKEDIN</a></li>
+          <li><a href="../assets/cv.pdf" download>DESCARREGAR CV</a></li>
+        </ul>
+        <p class="countdown">INSERE UMA MOEDA <span id="count">9</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 MARTA LEMOS · FEITO EM PORTUGAL</p>
+  <p class="psst">↑ ↑ ↓ ↓ ← → ← → B A</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../script.js"></script>
+</body>
+</html>
